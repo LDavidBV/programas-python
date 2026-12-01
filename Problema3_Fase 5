@@ -1,0 +1,27 @@
+# Fase 5 - Problema 3
+# Estudiante: Luis David Beanvides Vela
+# Grupo: 615
+# Programa: Ingenieria Multimedia
+# Centro: UDR Cali
+
+inventario = [
+ ["13063", "Leche", 5, 10],
+ ["64730", "Café", 25, 15], 
+ ["94200", "Pan", 12, 12],
+ ["50350", "Queso", 14, 20], 
+ ["74208", "Jamón", 25, 25]
+]
+
+def calcular_a_pedir (stock_actual, stock_minimo_requerido):
+    if stock_actual < stock_minimo_requerido:
+        return stock_minimo_requerido - stock_actual
+    elif stock_actual >= stock_minimo_requerido:
+        return 0
+
+print("Lista de articulos por pedir:")
+for fila in inventario:
+    nombre = fila[1]
+    stock_actual = fila[2]
+    stock_minimo_requerido = fila[3]
+    cantidad_a_pedir = calcular_a_pedir(stock_actual, stock_minimo_requerido)
+    print(f"{nombre}: {cantidad_a_pedir}")
